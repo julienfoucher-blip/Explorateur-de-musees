@@ -32,12 +32,17 @@ export function searchMuseums(museums, query) {
 // US-3 — findMuseum(museums, id) renvoie le musée dont l'Identifiant vaut id, ou undefined.
 export function findMuseum(museums, id) {
   // TODO: replace the line below with your code.
-  return undefined;
+
+  // Avec includes(id) sinon renvoie undefined
+
+  //On find le musée avec un identifiant (id du musée) === id recherché
+return museums.find((museum) => museum.Identifiant === id);
+
 }
 
 // Palier 3 — countByDepartment(museums) renvoie un objet : le nombre de musées par département.
 // Exemple : { 'Finistère': 13, 'Morbihan': 10, … }. Un tableau vide donne {}.
 export function countByDepartment(museums) {
   // TODO: replace the line below with your code.
-  return {};
+  return {museums};
 }
