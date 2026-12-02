@@ -25,9 +25,6 @@ form.addEventListener('click', (event) => {
 
     event.preventDefault();
 
-    //déclarer la fonction showList(museums) qui à pour entrée 
-function showList(museums){
-
     //Un timeout pour vider avant la liste
 setTimeout(() => {
 
@@ -35,7 +32,8 @@ setTimeout(() => {
      summary.textContent = `${MUSEUMS.length} musées`
 
     //Une boucle qui lis tout les objets
-for(const museum of museums){
+for(const museum of MUSEUMS){
+    
     //Création d'une liste
     const item = document.createElement('li');
     //Son texte est la logique : museumLabel
@@ -48,6 +46,4 @@ for(const museum of museums){
 //Fait en priorité, remet vide la liste n'étant pas dans le timeout est fait instantanément
     list.textContent = "";
 }
-//Renvoie la fonction une fois executée avec comme entrée MUSEUMS : La liste des musées de Bretagne
-return showList(MUSEUMS)
-})
+)
