@@ -16,14 +16,17 @@ export function museumLabel({Nom_officiel: name, Ville : city}) {
 export function searchMuseums(museums, query) {
   // TODO: replace the line below with your code.
   
+  // La recherche qui à les espaces de chaque bout supprimés avec .trim() mis en minuscules avec .toLowerCase()
   const clearQuery = query.trim().toLowerCase();
 
-
+// Si la recherche est vide, renvoie toute la liste
   if (clearQuery === '') {
+    //[...museums] renvoie tous les musées dans un tableau
     return [...museums];
   }
-
+// ensuite on renvoie un filtre avec une décomposition(Nom_officiel à name et Ville à city) puis dans la fonction fléchée
   return museums.filter(({Nom_officiel: name, Ville: city}) =>
+    //name en minuscules avec .tolowerCase() inclus avec .includes la recherche clearquery ou city en minuscules avec .toLowerCase() qui inclus la recherche avec .includes clearquery
     name.toLowerCase().includes(clearQuery) ||
     city.toLowerCase().includes(clearQuery)
   );
