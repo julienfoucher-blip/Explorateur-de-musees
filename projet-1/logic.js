@@ -33,8 +33,6 @@ export function searchMuseums(museums, query) {
 export function findMuseum(museums, id) {
   // TODO: replace the line below with your code.
 
-  // Avec includes(id) sinon renvoie undefined
-
   //On find le musée avec un identifiant (id du musée) === id recherché
 return museums.find((museum) => museum.Identifiant === id);
 
@@ -45,4 +43,28 @@ return museums.find((museum) => museum.Identifiant === id);
 export function countByDepartment(museums) {
   // TODO: replace the line below with your code.
   return {museums};
+}
+
+// T1 : Compteur de musée, quand tu fais la recherche et que les musées correspondants doivent s'afficher
+// Affiche aussi le nombre de musées trouvés
+
+// T1 : le compteur, par exemple '12 musées sur 34' (affiche le nombre du musées sur le nombre de musées totaux)
+export function resultSummary(shownCount, totalCount) {
+
+  // Aucun musée : le message de US-2 (Si aucun musées)
+  if (shownCount === 0) {
+
+    // return renvoie le texte et arrete la fonction
+    return 'Aucun musée ne correspond.';
+  }
+
+  // Un seul musée : Si le nombre est strictement égal à 1;
+  if (shownCount === 1) {
+
+    // Gabarit de texte : 1 musée sur le total se place dans le texte
+    return `1 musée sur ${totalCount}`;
+  }
+
+  // Plusieurs musées : le pluriel
+  return `${shownCount} musées sur ${totalCount}`;
 }
