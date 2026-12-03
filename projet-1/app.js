@@ -27,6 +27,7 @@ console.log(summary)
 const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche');
 const field = document.querySelector('#champ-recherche')
+const error = document.querySelector('#erreur-recherche')
 
 
 
@@ -39,18 +40,8 @@ const field = document.querySelector('#champ-recherche')
 // 2 - On séléction la barre de recherche avec field = document.querySelector
 // 3 - comprarer la recherche avec la function 
 
-
-
-
-// form avec un écouteur d'evenement et écoute submit puis déclare event pur la ligne suivante
-form.addEventListener('submit', (event) => {
-
-
-    //event est repris et ne rafraichis pas la page
-    event.preventDefault();
-
-
-    //Un timeout pour vider avant la liste
+function showLIst(MUSEUMS) {
+        //Un timeout pour vider avant la liste
 setTimeout(() => {
 
 
@@ -75,4 +66,31 @@ for(const museum of entree){
 //Fait en priorité, remet vide la liste n'étant pas dans le timeout est fait instantanément
     list.textContent = "";
 }
+
+
+// form avec un écouteur d'evenement et écoute submit puis déclare event pur la ligne suivante
+form.addEventListener('submit', (event) => {
+
+    //event est repris et ne rafraichis pas la page
+    event.preventDefault();
+
+    showLIst(MUSEUMS)
+
+}
 )
+
+
+// t2-boutton qui efface la recherche
+
+const clearButton = document.querySelector('#effacer');
+
+// Au clic efface ce qui est dans la recherche
+
+clearButton.addEventListener('click', () => {
+    // Le champs de recherche est vidé
+    field.value = "";
+    //Le message d'erreur est vidé
+    error.textContent = "";
+    // La liste complète
+    showLIst(MUSEUMS)
+})
