@@ -14,7 +14,7 @@ import { museumLabel } from './logic.js';
 //QuerySelector sur tout les éléments du HTML
 
 const summary = document.querySelector('#resume');
-console.log(summary)
+console.log(summary);
 const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche');
 
@@ -28,7 +28,7 @@ form.addEventListener('click', (event) => {
 
     //Un timeout pour vider avant la liste
 setTimeout(() => {
-
+    
     //Une boucle qui lis tout les objets
 for(const museum of MUSEUMS){
     
