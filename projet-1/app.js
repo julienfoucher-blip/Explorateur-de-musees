@@ -5,6 +5,7 @@ import { MUSEUMS } from './data/musees-bretagne.js';
 import { museumLabel } from './logic.js';
 import { searchMuseums } from './logic.js'
 console.log(searchMuseums)
+import { resultSummary } from './logic.js'
 
 
 // US-1 — la liste (live coding du jeudi) :
@@ -57,7 +58,7 @@ setTimeout(() => {
 
 
     //Au bout de 0 secondes la le nombre de recherches ainsi que la liste apparaissent
-     summary.textContent = `${entree.length} musées`
+     summary.textContent = resultSummary(entree.length, MUSEUMS.length);
 
 
     //Une boucle qui lis tout les objets
