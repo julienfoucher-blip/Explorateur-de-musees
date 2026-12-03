@@ -17,6 +17,7 @@ console.log(searchMuseums)
 
 
 const summary = document.querySelector('#resume');
+console.log(summary)
 const list = document.querySelector('#liste');
 const form = document.querySelector('#recherche');
 const field = document.querySelector('#champ-recherche')
