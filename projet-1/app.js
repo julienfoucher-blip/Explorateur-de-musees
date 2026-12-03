@@ -5,6 +5,8 @@ import { MUSEUMS } from './data/musees-bretagne.js';
 import { museumLabel } from './logic.js';
 import { searchMuseums } from './logic.js'
 console.log(searchMuseums)
+import { resultSummary } from './logic.js'
+
 
 // US-1 — la liste (live coding du jeudi) :
 // TODO 1 : sélectionnez le résumé (#resume) et la liste (#liste).
@@ -13,7 +15,11 @@ console.log(searchMuseums)
 //          avec textContent, puis ajoutez-le à la liste (append).
 
 
+
+
 //QuerySelector sur tout les éléments du HTML
+
+
 
 
 const summary = document.querySelector('#resume');
@@ -23,7 +29,10 @@ const form = document.querySelector('#recherche');
 const field = document.querySelector('#champ-recherche')
 
 
+
+
 //Ajout d'un écouteur d'évenement : Si on clique sur le boutton
+
 
 // 1- On écris dans la barre de recherche
 // Dans la fonction de searchMuseums compare les caractères avec ce que l'on tape et renvoie la liste complète si vide sinon ce qui correspond à la recherche
@@ -31,19 +40,26 @@ const field = document.querySelector('#champ-recherche')
 // 3 - comprarer la recherche avec la function 
 
 
+
+
 // form avec un écouteur d'evenement et écoute submit puis déclare event pur la ligne suivante
 form.addEventListener('submit', (event) => {
+
 
     //event est repris et ne rafraichis pas la page
     event.preventDefault();
 
+
     //Un timeout pour vider avant la liste
 setTimeout(() => {
 
+
     const entree = searchMuseums(MUSEUMS, field.value);
 
+
     //Au bout de 0 secondes la le nombre de recherches ainsi que la liste apparaissent
-     summary.textContent = `${entree.length} musées`
+     summary.textContent = resultSummary(entree.length, MUSEUMS.length);
+
 
     //Une boucle qui lis tout les objets
 for(const museum of entree){
