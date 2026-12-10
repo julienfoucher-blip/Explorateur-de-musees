@@ -71,3 +71,30 @@ export function resultSummary(shownCount, totalCount) {
   // Plusieurs musées : le pluriel
   return `${shownCount} musées sur ${totalCount}`;
 }
+
+// T2 : App..js
+// T3 : Filtrer par départements (22: Côtes d'Armor, 35: Ile-et-Vilaine ,56: Morbihan et 29: Finistere)
+
+//déclarer la function avec museum (tous les musées) et query (bouton de recherche)
+export function filterByDepartments(museum, query){
+
+// Query selectionne le département et filtre les departement puis les affichent
+
+    if(query === 'cote-armor'){
+      const resultat = museum.filter((id) => id.Departement === "Côtes-d'Armor");
+      return resultat
+    }
+    else if(query === 'morbihan'){
+      const resultat =museum.filter((id) => id.Departement === "Morbihan");
+      return resultat
+    }
+  else if(query === 'ile-et-vilaine'){
+      const resultat = museum.filter((id) => id.Departement === "Ille-et-Vilaine");
+      return resultat;
+    }
+  else if(query === 'finistere'){
+      const resultat = museum.filter((id) => id.Departement === "Finistère");
+      return resultat
+    }
+    return museum;
+  }

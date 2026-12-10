@@ -21,8 +21,21 @@
         </div>
         <p id="erreur-recherche" class="erreur"></p>
         <button id="effacer" type="button">Effacer la recherche</button>
+
+                <label for="departement">Choisissez un département</label>
+
+<select name="departement" id="departement">
+  <option value="" id="all">Tous les departements</option>
+  <option value="ile-et-vilaine" id="ile-et-vilaine">Ile et Vilaine</option>
+  <option value="Morbihan" id="Morbihan">Morbihan</option>
+  <option value="cotes-d-armor" id="cotes-d-armor">Côtes d'Armor</option>
+  <option value="finistere" id="finistere">Finistère</option>
+</select>
+        
       </form>
 
+      <!-- L'état du chargement : un message pour le visiteur -->
+      <p id="etat" class="etat" role="status"></p>
       <p id="resume" class="resume"></p>
       <ul id="liste" class="liste"></ul>
 

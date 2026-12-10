@@ -111,3 +111,29 @@ input:focus-visible {
 .pied {
   font-size: 0.9rem;
 }
+
+#departement {
+  padding: var(--espace-1) var(--espace-2);
+  font: inherit;
+  color: #ffffff;
+  background: var(--couleur-accent);
+  border: 2px solid var(--couleur-accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#departement:hover {
+  background-color: #8f1cb9;
+}
+
+/* L'état du chargement : un message bien visible */
+.etat {
+  /* De l'espace autour du texte */
+  padding: var(--espace-2);
+  /* En gras */
+  font-weight: 700;
+  /* Un fond gris clair */
+  background: var(--couleur-surface);
+  /* Un trait bleu à gauche */
+  border-left: 4px solid var(--couleur-accent);
+}
