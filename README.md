@@ -4,16 +4,10 @@
 
 ## What it does
 
-Program wil doing in two part
-logic : change complex names (Nom_complet and Ville) into simple name (name and city);
-
-app : use querySelector to get HTML beacons, then add result.
-        then add following results into beacon :
-app : will with .length calculate and display how many musuems
-app : create a liste with a loop, create a list and display it in HTML
-    
-
 <!-- One or two sentences: what a visitor can do with this page. -->
+
+- Change list with your ressearch
+- Button clear ressearch and show all museums (default list at page open)
 
 ## Data source and licence
 
@@ -27,8 +21,8 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 
 ## Tests
 
-`node --test projet-1.test.js`
+`npx vitest run projet-1.test.js`
 
 ## AI usage
 
-<!-- Tools used and what for, or "none". -->
+cs50.ai (Harvard's duck) : https://cs50.ai/chat
