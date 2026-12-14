@@ -6,6 +6,9 @@
 
 <!-- One or two sentences: what a visitor can do with this page. -->
 
+- Change list with your ressearch
+- Button clear ressearch and show all museums (default list at page open)
+
 ## Data source and licence
 
 Museums of France, "Répertoire des Musées de France : base Muséofile", French Ministry of Culture,
@@ -18,8 +21,8 @@ Open the folder in VS Code, then open `index.html` with Live Preview.
 
 ## Tests
 
-`node --test projet-1.test.js`
+`npx vitest run projet-1.test.js`
 
 ## AI usage
 
-<!-- Tools used and what for, or "none". -->
+cs50.ai (Harvard's duck) : https://cs50.ai/chat
