@@ -6,11 +6,11 @@
 // le tableau des musées (le champ « data » de la réponse), ou null si la réponse n'est pas ok (404, 500...).
 // (Écrite avec le groupe, pendant le pas à pas.)
 
-//Asyn loadMuseums(url) est une fonction qui attend les informations de l'url 
+//Déclaration de la function qui lis l'API (url)
 export async function loadMuseums(url) {
-  // fetch : la requête part ; await attend la réponse
+  // fetch : la requête pour avoir les musées part ; await attend la réponse
   const response = await fetch(url);
-  // Réponse pas ok (404, 500...) : rien à lire, rappel : !reponse.ok est égale à "!=="" : "différent de" dans une structure conditionnelle
+  // Réponse pas ok (404 (coté client), 500 (coté serveur)...) : rien à lire, rappel : !reponse.ok est égale à "!=="" : "différent de" dans une structure conditionnelle
   if (!response.ok) {
     // null : « pas de musées », la page le dira
     return null;
