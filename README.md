@@ -15,8 +15,8 @@ open the details of a museum. The data comes from an open API.
 
 ## Screenshots
 
-![Desktop view, 1280 px](../desktop.png)
-![Mobile view, 375 px](../mobile.png)
+![Desktop view, 1280 px](desktop.png)
+![Mobile view, 375 px](mobile.png)
 
 
 ## Data source and licence
