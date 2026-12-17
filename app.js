@@ -101,8 +101,6 @@ function showList(museums) {
      //Fait en priorité, remet vide la liste n'étant pas dans le timeout est fait instantanément
     list.textContent = "";
 
-            //us-7-favoris : Favoris
-
         // US-7 : au chargement, les favoris enregistrés
 // lis depuis readFavorites qui renvoie un tableau vide ou un texte sous forme de tableau avec comme entrée l'obtention (getItem) des favoris (FAVORITE_KEY)
 let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
