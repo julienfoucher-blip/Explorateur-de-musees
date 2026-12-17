@@ -98,3 +98,29 @@ export function filterByDepartments(museum, query){
     }
     return museum;
   }
+
+  //T5 : Un nouveau tableau avec ou sans identifiant
+
+  //déclarer une function qui va créer un bouton qui va ajouter ou retirer des favoris
+  //Cette function à deux valeurs d'entrée favoris (objets dans les favoris) et id (id du favoris à ajouter)
+  export function toogleFavorite(favorites, id){
+
+    // Si déjà dans les favoris (regardé si dedans avec includes(id))
+    if(favorites.includes(id)){
+      //Enlevé des favoris via un filtre, tous les favoris sauf celui-ci pour le supprimer spécifiquement
+      return favorites.filter((favorite) => favorite !== id);
+    }
+    //Pas encore favoris, on l'ajoute à la fin
+    return [...favorites, id];
+  }
+
+  //T5 : le texte du compteur
+
+  export function favoriteLabel(count){
+    //Si aucun favoris
+    if(count === 0){
+      return "aucun favoris";
+    }
+    //Opérateur ternaire, condition ?(si) reponse quand la condtion est remplie :(sinon) réponse quand la condition sinon est remplie
+    return count === 1 ? "1 favori" : `${count} favoris`
+  }

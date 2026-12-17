@@ -12,11 +12,13 @@ console.log(buildMuseumsUrl)
 import { loadMuseums } from './loading.js'
 
 //logic.js renvoie "museum.name - museums.city"
-import { museumLabel } from './logic.js';
+import { favoriteLabel, museumLabel, toogleFavorite } from './logic.js';
 //logic.js trie la recherche avec musuems (liste des musées) et query (entrée de recherche) en minscules et sans espaces au début et à la fin (.trim()) (pour aucun soucis de comparaison dans la recherche)
 import { searchMuseums } from './logic.js'
 //logic.js renvoie le nombre trouvés selon la recherche avec length et change l'affichage si aucun trouvé affiche aucun musée trouvé, si 1 affiche 1 musée sinon affiche (nombre) musées
 import { resultSummary } from './logic.js'
+//importer depuis le fichier favorites.js
+import { FAVORITES_KEY, readFavorites } from './favorites.js';
 
 //ETAPE DE LECTURE DU PROGRAMME
 // 1- start() : Lis l'API au chargement et affiche la liste complète des musées (barre de recherche vide par défaut)
@@ -38,6 +40,9 @@ const field = document.querySelector('#champ-recherche')
 const error = document.querySelector('#erreur-recherche')
 // Ce paragraphe affichera chargement lors de l'attente des données de l'api
 const stateBox = document.querySelector('#etat');
+// T5 : FAVORIS
+//T5 : Le paragraphe du compteur des favoris
+const favoritesText = document.querySelector('#favoris')
 
 // Le tableau des musées : vide avant la réponse
 let museums = [];
@@ -96,17 +101,46 @@ function showList(museums) {
      //Fait en priorité, remet vide la liste n'étant pas dans le timeout est fait instantanément
     list.textContent = "";
 
+            //us-7-favoris : Favoris
+
+        // US-7 : au chargement, les favoris enregistrés
+// lis depuis readFavorites qui renvoie un tableau vide ou un texte sous forme de tableau avec comme entrée l'obtention (getItem) des favoris (FAVORITE_KEY)
+let favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
+
 
     //Une boucle qui lis tout les objets, un tour est égal à un musée de lu. Il y à autant de tours que de musées
 for(const museum of entree){
     //Création d'un élement de liste pour le musée
     const item = document.createElement('li');
+    //T5 : Un bouton pour les favoris
+    const favoriteButton = document.createElement('button');
+    // typeButton fais que le button n'envoie pas de formulaires
+    favoriteButton.type = "button";
+    //Le texte dépends des favoris (regarde avec includes(id))
+    //Opérateur ternaire : Si présent retirer des favoris apparaît :(sinon) ajouter aux favoris apparaît
+    favoriteButton.textContent = favorites.includes(museums.Identifiant) ? "Retirer des favoris" : "Ajouter aux favoris";
     //Son texte est la logique : museumLabel => museumLabel renvoie name - city (nom du musée - ville du musée), l'élement li n'est toujours pas visible
     item.textContent = museumLabel(museum);
+    item.append(favoriteButton);
     //Ajouter à la liste, l'élement li est visible
     list.append(item);
-}
-}
+
+// Rangé en format JSON , avec la clé FAVORITE_KEY
+localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
+
+    //Au click du boutton on ajoute ou on retire puis on met à jour le texte
+    favoriteButton.addEventListener('click', () => {
+
+        //Un nouveau tableau ou le musée est ajouté ou retiré des favoris
+        favorites = toogleFavorite(favorites, museums.Identifiant);
+         //Opérateur ternaire : Si présent retirer des favoris apparaît :(sinon) ajouter aux favoris apparaît
+        favoriteButton.textContent = favorites.includes(museums.Identifiant) ? "Retirer des favoris" : "Ajouter aux favoris";
+
+    //Le compteur change à ce moment
+    favoritesText.textContent = favoriteLabel(favorites.length);
+
+})
+}}
 
 // LES BOUTTONS VONT APPELER LA FONCTION
 
@@ -134,15 +168,3 @@ clearButton.addEventListener('click', () => {
     // Le bouton supprimer effacera la recherche et fera apparaître la liste complète des musées de l'api
     start()
 })}
-
-//us-7-favoris : Favoris
-
-//importer depuis le fichier favorites.js
-import { FAVORITES_KEY, readFavorites } from './favorites.js';
-
-// US-7 : au chargement, les favoris enregistrés
-// lis depuis readFavorites qui renvoie un tableau vide ou un texte sous forme de tableau avec comme entrée l'obtention (getItem) des favoris (FAVORITE_KEY)
-const favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
-
-// Rangé en format JSON , avec la clé FAVORITE_KEY
-localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));
