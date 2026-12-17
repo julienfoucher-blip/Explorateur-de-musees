@@ -134,3 +134,15 @@ clearButton.addEventListener('click', () => {
     // Le bouton supprimer effacera la recherche et fera apparaître la liste complète des musées de l'api
     start()
 })}
+
+//us-7-favoris : Favoris
+
+//importer depuis le fichier favorites.js
+import { FAVORITES_KEY, readFavorites } from './favorites.js';
+
+// US-7 : au chargement, les favoris enregistrés
+// lis depuis readFavorites qui renvoie un tableau vide ou un texte sous forme de tableau avec comme entrée l'obtention (getItem) des favoris (FAVORITE_KEY)
+const favorites = readFavorites(localStorage.getItem(FAVORITES_KEY));
+
+// Rangé en format JSON , avec la clé FAVORITE_KEY
+localStorage.setItem(FAVORITES_KEY, JSON.stringify(favorites));

@@ -11,5 +11,18 @@ export const FAVORITES_KEY = 'explorateur-musees-favoris';
 // (Écrite avec le groupe, pendant le pas à pas.)
 export function readFavorites(text) {
   // TODO: replace the line below with your code.
-  return ['?'];
+  if(text === null){
+    return [];
+  }
+  //Try car JSON.parse peut échouer
+  try {
+    //JSON.parse le texte redevient un tableau
+    return JSON.parse(text);
+  }
+  catch (error){
+    //Pour le développeur l'erreur se lis dans la console
+    console.log(error);
+    //On renvoie un tableau vide si le texte en endommagé
+    return [];
+  }
 }
